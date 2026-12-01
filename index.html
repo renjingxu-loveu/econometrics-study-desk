@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f1">
+  <meta name="description" content="按教材复习计量经济学第 4–7 章，查看经核对的视频、知识图谱和练习，记录个人进度。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>计量经济学复习台 · Study Desk</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./graph.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到学习内容</a>
+  <header class="topbar">
+    <a class="brand" href="#study" aria-label="计量经济学复习台首页">
+      <img src="./icon.svg" alt="" width="39" height="39">
+      <span><strong>计量经济学复习台</strong><small>ECONOMETRICS STUDY DESK</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="local-state" id="local-state"><i></i> 本机已就绪</span>
+      <button type="button" class="button github-button" data-action="sync" id="github-button">GitHub 同步</button>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="rail" aria-label="复习导航">
+      <nav class="rail-nav" id="navigation" aria-label="工作区"></nav>
+      <section class="rail-outline" id="chapter-rail" aria-label="教材章节"></section>
+      <footer class="rail-footer">
+        <div class="edition">教材依据</div>
+        <cite>Notes in Econometrics</cite>
+        <small>Qihui Chen · 2023</small>
+      </footer>
+    </aside>
+    <main id="main" class="main" tabindex="-1">
+      <div id="overview"></div>
+      <div id="workspace"><p class="loading">正在打开复习台…</p></div>
+      <noscript><p class="loading">请启用 JavaScript 以使用此复习台。</p></noscript>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="sync-dialog" class="sync-dialog" aria-labelledby="sync-title">
+    <section class="dialog-inner">
+      <div class="dialog-head">
+        <div><h2 id="sync-title">GitHub 同步</h2><p>学习笔记和勾选进度可同步至你选择的私有仓库。</p></div>
+        <button class="icon-button dialog-close" data-action="close-sync" type="button" aria-label="关闭">×</button>
+      </div>
+      <form id="sync-form">
+        <label>私有仓库 <input id="repo" name="repo" placeholder="用户名/仓库名" spellcheck="false" autocapitalize="off" autocomplete="off" required></label>
+        <label>GitHub 细粒度令牌 <input id="github-token" name="token" type="password" spellcheck="false" autocomplete="off" placeholder="github_pat_…" required></label>
+        <p class="sync-help">请先初始化独立的私有仓库，并关闭它的 Pages 功能。令牌只授权该仓库的 Contents 读写，页面仅在本次会话中保留令牌。</p>
+        <div class="dialog-actions">
+          <button class="button primary" type="submit" id="connect-button">连接私有仓库</button>
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">在 GitHub 创建令牌</a>
+        </div>
+      </form>
+      <div id="sync-connected" hidden>
+        <p class="repo-chip" id="repo-connected"></p>
+        <div class="dialog-actions">
+          <button class="button primary" type="button" data-action="push">合并并上传</button>
+          <button class="button" type="button" data-action="pull">拉取并合并</button>
+          <button class="button quiet" type="button" data-action="disconnect">断开</button>
+        </div>
+      </div>
+      <p class="sync-status" id="sync-status" role="status" aria-live="polite"></p>
+      <div class="backup">
+        <h3>本机备份</h3>
+        <p>导出 JSON 保存副本，也可在另一台设备导入并合并。</p>
+        <div class="dialog-actions">
+          <button class="button" data-action="export" type="button">导出进度</button>
+          <button class="button" data-action="import" type="button">导入进度</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </section>
+  </dialog>
+</body>
+</html>
